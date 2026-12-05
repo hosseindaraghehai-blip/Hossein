@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YOUR GAMES</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080B18;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    background: #0D1122;
+    border-bottom: 1px solid #242945;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    color: white;
+}
+
+.logo span {
+    color: #A855F7;
+}
+
+nav a {
+    color: #bbb;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #A855F7;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px 80px;
+    background:
+    radial-gradient(ellipse at center, #39206b55, transparent 65%);
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.hero h1 span {
+    color: #A855F7;
+}
+
+.hero p {
+    color: #aaa;
+    margin-top: 18px;
+    font-size: 17px;
+}
+
+.hero button {
+    margin-top: 30px;
+    padding: 15px 35px;
+    background: #9333EA;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.hero button:hover {
+    background: #A855F7;
+    box-shadow: 0 0 25px #9333EA;
+    transform: translateY(-3px);
+}
+
+.games {
+    padding: 30px 8% 90px;
+}
+
+.section-title {
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+.section-title span {
+    color: #A855F7;
+}
+
+.search {
+    width: 100%;
+    max-width: 450px;
+    padding: 15px;
+    margin-bottom: 30px;
+    background: #141A30;
+    border: 1px solid #343B60;
+    border-radius: 10px;
+    color: white;
+    outline: none;
+    font-size: 15px;
+}
+
+.search:focus {
+    border-color: #A855F7;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.game-card {
+    background: #12182D;
+    border: 1px solid #252D4C;
+    border-radius: 17px;
+    padding: 15px;
+    transition: .3s;
+}
+
+.game-card:hover {
+    transform: translateY(-8px);
+    border-color: #A855F7;
+    box-shadow: 0 10px 35px #9333EA30;
+}
+
+.game-cover {
+    height: 165px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 55px;
+    background: linear-gradient(135deg, #152D42, #203D4D);
+}
+
+.game-card:nth-child(2) .game-cover {
+    background: linear-gradient(135deg, #321D4B, #182044);
+}
+
+.game-cover small {
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #C084FC;
+}
+
+.game-card h3 {
+    margin: 18px 0 15px;
+    font-size: 20px;
+}
+
+.play {
+    display: block;
+    text-align: center;
+    padding: 13px;
+    background: #7C3AED;
+    border-radius: 9px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.play:hover {
+    background: #A855F7;
+    box-shadow: 0 0 18px #9333EA88;
+}
+
+.empty {
+    display: none;
+    color: #aaa;
+    padding: 30px 0;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    background: #0D1122;
+    color: #777;
+    border-top: 1px solid #252945;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 0 5%;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 75px 15px;
+    }
+
+    .games {
+        padding: 25px 5% 60px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">YOUR <span>GAMES</span></div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#games">Games</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>PLAY. ENJOY. <span>REPEAT.</span></h1>
+    <p>Discover amazing games and start your adventure!</p>
+    <button onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">
+        EXPLORE GAMES ↓
+    </button>
+</section>
+
+<section class="games" id="games">
+
+    <h2 class="section-title">FEATURED <span>GAMES</span></h2>
+
+    <input
+        class="search"
+        id="search"
+        type="text"
+        placeholder="🔍 Search games..."
+        oninput="searchGames()"
+    >
+
+    <div class="games-grid" id="gamesGrid">
+
+        <!-- SNAKE GAME -->
+        <div class="game-card">
+            <div class="game-cover">
+                🐍
+                <small>SNAKE</small>
+            </div>
+            <h3>Snake Game</h3>
+            <a class="play" href="games/snake.html">PLAY NOW →</a>
+        </div>
+
+        <!-- CAR RACING -->
+        <div class="game-card">
+            <div class="game-cover">
+                🏎️
+                <small>RACING</small>
+            </div>
+            <h3>Car Racing</h3>
+            <a class="play" href="games/car.html">PLAY NOW →</a>
+        </div>
+
+    </div>
+
+    <p class="empty" id="empty">No games found!</p>
+
+</section>
+
+<footer>
+    YOUR GAMES © 2026 | ALL RIGHTS RESERVED
+</footer>
+
+<script>
+function searchGames() {
+    let input = document.getElementById("search")
+        .value.toLowerCase();
+
+    let cards = document.querySelectorAll(".game-card");
+    let found = 0;
+
+    cards.forEach(card => {
+        let name = card.innerText.toLowerCase();
+
+        if (name.includes(input)) {
+            card.style.display = "";
+            found++;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    document.getElementById("empty").style.display =
+        found === 0 ? "block" : "none";
+}
+</script>
+
+</body>
+</html>
